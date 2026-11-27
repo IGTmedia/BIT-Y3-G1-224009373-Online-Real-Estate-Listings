@@ -1,89 +1,123 @@
-# Online Real Estate Listings System
+Student: IRATABAYE SAMUEL  
+Registration number: 224009373  
+Repository : `BIT-Y3-G1-224009373-OnlineRealEstate`
 
-**Student:** IRATABAYE SAMUEL  
-**Registration number:** 224009373  
-**Repository** `BIT-Y3-G1-224009373-OnlineRealEstate`
+A PHP and MySQL web application for browsing, advertising and managing
+real estate properties. Visitors can search listings, view property
+details and send enquiries. Registered agents can manage their listings
+and property photos.
 
-A vanilla PHP + MySQL web application. Agents can manage property listings; visitors can search listings and submit enquiries; authenticated users can manage their own listings and enquiries.
-
-## Requirements
-
-* PHP 8.1+ with PDO MySQL and mbstring extensions
-* MySQL 8.0+ or MariaDB 10.5+
-* Apache (XAMPP/WAMP/LAMP) with URL rewriting enabled, or PHP's built-in server
-* A modern browser
-
-## Setup (XAMPP)
-
-1. Copy the `OnlineRealEstate` folder into `htdocs`.
-2. Create a MySQL database by importing `database/schema.sql`, then `database/seed.sql` (phpMyAdmin or command line).
-3. Edit `config/config.php` and set the database host, database name, username and password.
-4. Ensure Apache rewrite support is enabled. The included `.htaccess` routes requests to `public/index.php`.
-5. Open `http://localhost/OnlineRealEstate/public/`.
-6. Register a new account. For testing, seed data includes a demo agent account:
-
-   * Email: `iratabayesamuel@gmail.com`
-   * Password: `isa123455`
-Change this password immediately in any non-demo environment.
-
-## Built-in PHP server
-
-For the built-in server, first change `BASE\_URL` in `config/config.php` to an empty string (`''`), then run from the project root:
-
-```bash
-php -S localhost:8000 -t public public/router.php
+Main features
+User registration, login, and logout
+Property listing by category: House, Apartment, Land, and Commercial
+Property listing types: For Sale and For Rent
+Property search and category filtering
+Property details and descriptions
+Multiple property photo uploads
+Add, view, update, and remove property photos
+Property listing management by the signed-in agent
+Agent profiles
+Customer enquiries and enquiry management
+Property availability status
+Room and bathroom information can be written in the property Description field.
+Technologies
+PHP 8+
+MySQL or MariaDB
+HTML5
+CSS3
+JavaScript
+Apache web server (XAMPP, WAMP, or LAMP)
+Requirements
+PHP 8.1 or later
+PHP extensions: PDO, PDO MySQL, Fileinfo, and mbstring
+MySQL 8.0+ or a compatible MariaDB version
+Apache with URL rewriting enabled
+A modern web browser
+Installation with XAMPP
+Install and open XAMPP.
+Start Apache and MySQL.
+Extract the project folder into the XAMPP `htdocs` directory.
+Make sure the folder is named `OnlineRealEstate`.
+Open phpMyAdmin at `http://localhost/phpmyadmin`.
+Create a database named `online_real_estate`.
+Select the database and import `database/schema.sql`.
+Import `database/seed.sql` to add the sample records.
+Open `config/config.php` and confirm the database settings.
+Visit `http://localhost/OnlineRealEstate/public/`.
+Database configuration
+The default local XAMPP configuration is:
+```php
+define('BASE_URL', '/OnlineRealEstate/public');
+define('DB_HOST', '127.0.0.1');
+define('DB_NAME', 'online_real_estate');
+define('DB_USER', 'root');
+define('DB_PASS', '');
 ```
-
-Then visit `http://localhost:8000`. Restore `BASE\_URL` to `/OnlineRealEstate/public` when returning to the XAMPP setup above.
-
-## Routes
-
-* `GET /` — home and property listings
-* `GET /login`, `POST /login`
-* `GET /register`, `POST /register`
-* `POST /logout`
-* `GET /properties/create`, `POST /properties`
-* `GET /properties/{id}`
-* `GET /properties/{id}/edit`, `POST /properties/{id}/update`, `POST /properties/{id}/delete`
-* `GET /agents`, `GET /agents/{id}`, `GET /agents/{id}/edit`
-* Agent profiles are created during the first property-publication workflow; `POST /agents/{id}/update` and `POST /agents/{id}/delete` manage the signed-in user’s own profile.
-* `GET /enquiries`, `POST /enquiries`, `GET /enquiries/{id}/edit`
-* `POST /enquiries/{id}/update`, `POST /enquiries/{id}/delete`
-* `GET /api/properties?q=...` — JSON live-search endpoint
-
-All mutating routes use POST and require a valid CSRF token. The `users` entity is managed through registration/login; agents, properties and enquiries have CRUD interfaces. A logged-in user can edit their own profile/agent record and manage their own listings/enquiries.
-
-## Security notes
-
-* Passwords are stored using `password\_hash()` and checked with `password\_verify()`.
-* PDO prepared statements are used for database operations.
-* Output is escaped with `htmlspecialchars()`.
-* CSRF tokens are checked on every POST request.
-* Server-side validation is performed; sessions use strict mode and regenerate the session ID on login.
-* The demo seed account is for local testing only. Remove it before deployment.
-* For production, add HTTPS, rate limiting, email verification, stronger role/ownership administration, secure backups, and environment-based secrets.
-
-## Database
-
-Four core entities are included: `users`, `agents`, `properties`, and `enquiries`. Foreign keys and indexes are defined in `database/schema.sql`. `agents.user\_id` links an agent profile to a login account. `properties.agent\_id` links listings to agents, and `enquiries.property\_id` links enquiries to properties.
-
-## Test evidence
-
-Use the test plan in `docs/TEST\_PLAN.md`. The PHP files and JavaScript have passed syntax checks in the build environment. The ZIP structure, seed login hash, and required files were checked. Full browser-to-MySQL integration testing still needs to be performed in your local PHP/MySQL environment using the test plan below.
-
-## Demo
-
-Record a 2–3 minute screen demonstration showing registration/login, adding/editing a property, live search, submitting an enquiry, and viewing/managing enquiries.
-
-## Property photo uploads (added)
-
-* Agents can upload up to 10 photos when creating a property or editing an existing property.
-* Supported formats: JPG/JPEG, PNG and WEBP; maximum 5 MB per image.
-* Existing photos are displayed on the edit form and can be individually removed.
-* The property details page displays the saved gallery, and the first uploaded image is used as the listing card cover.
-* Uploaded files are stored in `public/uploads/properties/`; image metadata is stored in the `property\_images` table.
-
-### Existing database upgrade
-
-If you already have `online\_real\_estate` and do not want to recreate it, open phpMyAdmin, select the database, choose **Import**, and run `database/migration\_add\_property\_images.sql` once. Do not re-import `schema.sql` into an existing database because it drops and recreates the tables.
-
+If your MySQL username or password is different, update `DB_USER` and `DB_PASS` to match your local MySQL configuration.
+Existing database installation
+If the `online_real_estate` database already contains your project data, do not import `database/schema.sql` again because it drops and recreates the application tables.
+For an existing database that does not yet have the property photo table:
+Open phpMyAdmin.
+Select `online_real_estate`.
+Choose Import.
+Import `database/migration_add_property_images.sql`.
+Demo account
+The sample database includes this local demonstration account:
+Email: `iratabayesamuel@gmail.com`
+Password: `isa12345678`
+Use the account for local demonstration. Change the password before using the application in any shared or public environment.
+Managing properties
+Add a property
+Sign in.
+Select Add property.
+Enter the property title, category, listing type, price, location, and description.
+Select one or more property photos.
+Publish the listing.
+Update a property
+Sign in with the account that owns the listing.
+Open the property and choose Edit.
+Update the property information.
+Add more photos if needed.
+Select Save changes.
+Manage property photos
+Upload up to 10 photos in one submission.
+Supported formats: JPG/JPEG, PNG, and WEBP.
+Maximum file size: 5 MB per image.
+Existing photos are shown on the edit form.
+Use Remove image to delete an individual photo.
+The first uploaded photo is used as the listing cover image when available.
+Uploaded image files are stored in `public/uploads/properties/`. Their records are stored in the `property_images` database table.
+Project structure
+```text
+OnlineRealEstate/
+├── app/
+│   ├── Controllers/
+│   ├── Core/
+│   ├── Models/
+│   └── Views/
+├── config/
+│   └── config.php
+├── database/
+│   ├── schema.sql
+│   ├── seed.sql
+│   └── migration_add_property_images.sql
+├── docs/
+├── public/
+│   ├── assets/
+│   │   ├── css/
+│   │   └── js/
+│   ├── uploads/
+│   │   └── properties/
+│   ├── index.php
+│   └── router.php
+└── README.md
+```
+Security and deployment notes
+Passwords are stored as password hashes.
+Database operations use PDO prepared statements.
+Form submissions use CSRF protection.
+User-provided output is escaped before display.
+Property management is restricted to the owner of the listing.
+Keep database credentials private.
+Use HTTPS, strong passwords, regular backups, and appropriate server permissions when deploying online.
+Do not use the sample demonstration account on a public production website.
